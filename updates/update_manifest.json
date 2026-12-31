@@ -1,12 +1,12 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "released": "2026-12-31",
-  "notes": "Added\n• Five lighting themes: ☀ Daylight (bright/normal room — classic white + teal, default), 🌤 Ocean Daylight (cool LED/office light — white + blue), 💡 Warm Dim (dim room/warm bulbs — warm parchment + amber, lower glare), 🌙 Night Mode (dark room/evening — dark navy surfaces, soft light text, teal/amber accents, low glare), 🔆 High Contrast (strong sunlight or low vision — pure black-on-white, bold borders, strong accents).\n• All users can switch themes: new 🎨 Theme button in the top bar for every signed-in user (cashiers and Super Admin — no Settings access needed), opening the live Appearance & Lighting picker with icons, descriptions, lighting guide and colour swatches. Clicking a theme applies instantly to the POS grid & product tiles, payment dialog, Products, Inventory, Utang, Reports/Z-Reading, Settings, message bars, dialogs and the login/lock screen. Saved in settings.theme for the whole store and applied before login after restarts.\n• Token-based theming: pos/ui/theme.py now builds QSS + palette from per-theme colour tokens (surfaces, borders, text, accents, tiles, messages, login screen, Z-Reading box, URL info boxes); Python-side colours are live proxies so dialogs/status text/tables follow the current theme. Hard-coded white/light surfaces and tiles were replaced; tests verify contrast for every theme.\n• Updater fix: when running from source on Windows (run.py / START_WINDOWS.bat), the post-update batch now opens the newly installed %LOCALAPPDATA%\\\\Programs\\\\CompsPOS\\\\CompsPOS.exe instead of relaunching the old source copy (which made the version look unchanged). Automatic update flow documented in APP_UPDATES troubleshooting.\n• Version 2.1.0 everywhere (desktop, Windows version info/installer, Android versionName 2.1.0 / versionCode 11, iOS project, docs); screenshots 26_pos_night_mode.png, 27_theme_picker.png, 28_pos_warm_dim.png; guide docs/THEMES.md; 10 new tests (327 total).",
+  "notes": "Fixed\n• Android app — “No Google account” / empty account list: tapping Google Account or Sync Now now opens Android's system Google account picker (AccountManager.newChooseAccountIntent) instead of AccountManager.getAccountsByType(\"com.google\"), which returned an empty list unless the app held the runtime GET_ACCOUNTS permission. Accounts already added on the phone now appear (and the picker can add one); the picker needs no extra permission.\n• Saved account now stores its account type and restores without enumerating accounts; Change / Sign out clears both; Info/setup text updated.\n• Docs: Android guide/troubleshooting updated for the system account picker; APK rebuilt (versionName 2.1.1, versionCode 12), desktop/iOS versions aligned (327 tests).",
   "downloads": {
     "windows": {
-      "url": "https://github.com/FloroCompeJR/compspos-updates/releases/download/v2.1.0/CompsPOS-Setup-2.1.0.exe",
-      "sha256": "512261fc4a3c7e531ff9d96a4b6148101fe278c6417405b581da5a916d02a262",
-      "size": 41952996,
+      "url": "https://github.com/FloroCompeJR/compspos-updates/releases/download/v2.1.1/CompsPOS-Setup-2.1.1.exe",
+      "sha256": "f6058be7e963d821656600053a1f1e1e8f4a3f7143ac7ec3d7e06ec7082d31ba",
+      "size": 41948062,
       "kind": "installer"
     }
   }

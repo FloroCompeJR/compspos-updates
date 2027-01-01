@@ -1,12 +1,12 @@
 {
-  "version": "2.7.1",
+  "version": "2.7.2",
   "released": "2027-01-01",
-  "notes": "Fixed\n• Searching a product by barcode now finds it everywhere, even when the barcode belongs to a selling unit (tingi/pack/tray/sack barcode). ProductsService.list_products(search) now matches the product name, main barcode, category and every active selling-unit barcode or unit name — so the Products screen search and Inventory search find a product by any barcode that scans at the POS.\n• POS search with a category filter: typing or scanning an exact product or unit barcode in the POS search box now shows that product even if another category is currently selected (previously the category filter could hide the product and show “No products match”, even though the barcode was correct). Normal name/category searches still respect the category filter; clearing the search returns to it.\n• Case-insensitive barcode lookup: find_by_barcode (desktop scan / Enter on search) now matches alphanumeric barcodes regardless of upper/lower case for products and unit barcodes.\n• Docs/tests: README changelog; docs/USER_GUIDE.md FAQ/troubleshooting note; 2 new tests (Products/Inventory search by product & unit barcodes incl. partial/case-insensitive/unit names/filters; POS barcode search overrides a different selected category for product and unit barcodes) → 371 total; version 2.7.1 everywhere (desktop, Windows version info/installer, Android versionName 2.7.1 / versionCode 20, APK rebuilt, docs).",
+  "notes": "Fixed\n• POS scanner now falls back to the visible search-bar text: when the scan timing buffer differs from the barcode shown in the search box, the app retries with the exact text visible in the search bar before reporting an error — so a correct scan no longer fails with “Barcode not found”.\n• Tolerant barcode matching (find_by_barcode): after an exact case-insensitive match fails, lookup ignores spaces, dashes and case and treats leading zeros as equivalent for numeric barcodes — e.g. a scanner sending 13-digit 012345678905 finds a barcode saved as 12345678905 (UPC-A/EAN-13 leading zero), and ABC 123 / abc-123 finds ABC123. Works for product barcodes and selling-unit barcodes on POS scan, Enter-on-search and the Products/Inventory search.\n• Clearer error messages: scanning a barcode that belongs to an archived product now says which product is archived and how to restore it (Products → Show archived → Edit → Save), instead of a generic “Barcode not found”. A truly unknown barcode still shows “Barcode not found: X” plus where to check the saved barcode (Products → Edit → Barcode or Selling Unit).\n• Docs/tests: README changelog; docs/USER_GUIDE.md FAQ updated; 2 new tests (tolerant barcode lookup — leading zeros/spaces/dashes/case/units/archived; POS scan fallback from search-bar text + archived product hint + unknown barcode help) → 373 total; version 2.7.2 everywhere (desktop, Windows version info/installer, Android versionName 2.7.2 / versionCode 21, APK rebuilt, docs).",
   "downloads": {
     "windows": {
-      "url": "https://github.com/FloroCompeJR/compspos-updates/releases/download/v2.7.1/CompsPOS-Setup-2.7.1.exe",
-      "sha256": "b0c924b44e5964edc245f0779d35f99508db5499023ea063c4e1497b334b2451",
-      "size": 42005322,
+      "url": "https://github.com/FloroCompeJR/compspos-updates/releases/download/v2.7.2/CompsPOS-Setup-2.7.2.exe",
+      "sha256": "5726f566a452c252f8e95b55c22b5eea4edeedfc3a6d0dd98e407f37919284e1",
+      "size": 42014804,
       "kind": "installer"
     }
   }
